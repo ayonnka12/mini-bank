@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>Mini Bank | Game Gold</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Mini Bank home"><span class="brand-mark">M<span class="brand-dot">.</span></span><span>mini<span class="brand-bank">bank</span><small>GAME GOLD BANKING</small></span></a>
+      <div class="sidebar-group"><span class="sidebar-caption">WORKSPACE</span><nav class="side-nav" aria-label="Sections">
+        <a href="#overview" class="nav-link active"><span class="nav-icon">◫</span>Overview</a>
+        <a href="#accounts-section" class="nav-link"><span class="nav-icon">▣</span>My accounts</a>
+        <a href="#transactions-section" class="nav-link"><span class="nav-icon">↔</span>Transactions</a>
+      </nav></div>
+      <div class="sidebar-bottom"><div class="sidebar-help"><span class="help-icon">✦</span><strong>A little more control.</strong><p>Practice everyday banking with Game Gold.</p></div><span class="sidebar-label">VIRTUAL BANKING EXPERIENCE</span></div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div class="topbar-right"><span class="connection-dot"></span> Game Gold wallet <span class="avatar" aria-label="Ayana Jakypova">AJ</span></div></header>
+      <main id="overview">
+        <div class="page-heading"><div><span class="eyebrow">YOUR FINANCIAL SPACE</span><h1>Welcome to Mini Bank<span class="heading-dot">.</span></h1><p>Everything you need to manage your Game Gold, all in one place.</p></div><span class="date-pill" id="today"></span></div>
+        <div id="status" role="status" aria-live="polite">Connecting…</div>
+        <section class="overview-grid" aria-label="Balance overview">
+          <div class="balance-card"><div class="balance-card-top"><span class="balance-label">TOTAL BALANCE</span><span class="gold-coin" aria-hidden="true">G</span></div><div class="balance-value"><strong id="total">—</strong><span>GAME GOLD</span></div><div class="balance-bottom"><span class="balance-indicator">↗</span> Your virtual wealth, at a glance <span id="count">—</span></div></div>
+          <div class="limit-card"><div class="card-heading"><span class="card-icon blue">↗</span><span>Daily withdrawal limit</span></div><p class="limit-description">Know where you stand today</p><div class="limit-figures"><strong id="limit">— / 500 G</strong><span>of 500 G</span></div><progress id="progress" value="0" max="500" aria-label="Daily withdrawal limit used"></progress><div class="limit-foot"><span>Used today</span><span>Resets at 00:00 UTC</span></div></div>
+        </section>
+        <section class="content-section" id="accounts-section"><div class="section-heading"><div><span class="eyebrow">YOUR MONEY</span><h2>Accounts</h2><p>Your Game Gold, organized your way.</p></div><span class="section-badge" id="account-badge">— accounts</span></div><div id="accounts" class="accounts" aria-live="polite"></div></section>
+        <div class="two-column" id="transactions-section">
+          <section class="surface operation-surface"><div class="surface-heading"><div><span class="eyebrow">MOVE YOUR GOLD</span><h2>Make a transaction</h2></div><span class="surface-icon">↗</span></div><p class="surface-subtitle">Add funds or withdraw from an account.</p><form id="operation"><label for="selected">Account</label><select id="selected" required></select><label for="amount">Amount <span class="label-hint">Game Gold</span></label><div class="input-wrap"><span class="input-prefix">G</span><input id="amount" type="number" min="1" max="100000000" step="1" required placeholder="Enter amount"></div><div class="actions"><button name="action" value="deposit" type="submit"><span>＋</span> Deposit</button><button class="secondary" name="action" value="withdraw" type="submit"><span>↗</span> Withdraw</button></div></form><button class="interest" id="interest" type="button"><span>✦</span> Add savings interest <span class="interest-rate">5%</span></button><p class="form-note">Savings withdrawals include a 1 Gold fee.</p></section>
+          <section class="surface chart-surface"><div class="surface-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h2>Money movement</h2></div><span class="chart-caption">Recent transaction days</span></div><p class="surface-subtitle">Based on your actual transactions.</p><div id="chart" class="chart" role="img" aria-label="Transaction movement chart"></div><div class="chart-legend"><span><i class="legend-dot in"></i> Money in</span><span><i class="legend-dot out"></i> Money out</span></div></section>
+        </div>
+        <div class="two-column lower-grid">
+          <section class="surface history-surface"><div class="surface-heading"><div><span class="eyebrow">LATEST UPDATES</span><h2>Transaction history</h2></div><span class="history-mark">↕</span></div><div id="history" aria-live="polite"></div></section>
+          <section class="surface create-surface"><div class="surface-heading"><div><span class="eyebrow">GROW YOUR SPACE</span><h2>New account</h2></div><span class="surface-icon">＋</span></div><p class="surface-subtitle">Create a Checking or Savings account in seconds.</p><form id="create"><label for="name">Account name</label><input id="name" required maxlength="50" placeholder="e.g. My game wallet"><label for="kind">Account type</label><select id="kind"><option value="checking">Checking</option><option value="savings">Savings</option></select><button type="submit">Create account <span>→</span></button></form><div class="create-tip"><span>✦</span> Savings accounts earn 5% interest when you choose to add it.</div></section>
+        </div>
+      </main>
+      <footer><span>© Mini Bank · Virtual Game Gold banking</span><span>Made by <strong>Ayana Jakypova</strong> <span class="footer-separator">·</span> <a href="tests.html">Self-tests</a></span></footer>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="logic.js"></script><script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
